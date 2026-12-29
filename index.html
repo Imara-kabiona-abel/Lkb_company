@@ -431,7 +431,7 @@
     <a href="#" class="brand-logo" aria-label="LKB Company — accueil">
       <img src="assets/logo.jpg" alt="LKB Company">
     </a>
-    <a class="top-cta" href="https://wa.me/243975140465" target="_blank" rel="noopener">
+    <nav class="links"><a href="#vitrine">Boutique</a><a href="#canal-plus">Canal+</a><a href="#impression">Impression</a><a href="#formation">Formation</a><a href="#marche">Marché</a></nav><button class="action" id="headerBag">Panier</button><a class="top-cta" href="https://wa.me/243975140465" target="_blank" rel="noopener">
       WhatsApp direct
     </a>
   </div>
@@ -446,8 +446,8 @@
   </svg>
   <div class="wrap">
     <div class="eyebrow">Ets LKB Company — RDC · Rwanda · Burundi</div>
-    <h1>Un seul contact.<br><em>Six canaux</em> de service.</h1>
-    <p>Boutique en ligne, abonnements Canal+, accessoires électroniques en gros et détail, impression sur supports, design, formation et création de sites web — tout se règle sur WhatsApp, directement avec nous.</p>
+    <h1>Électronique, Canal+<br><em>et impression à Goma.</em></h1>
+    <p>Achetez à l’unité ou en gros. Pour une impression, une formation ou un site web, demandez un devis sur WhatsApp.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://wa.me/243975140465" target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
       <a class="btn btn-ghost" href="#vitrine">Voir la boutique</a>
@@ -469,42 +469,54 @@
         <div class="canal-tag">CANAL 01 — BOUTIQUE EN LIGNE</div>
         <h2>La Vitrine LKB</h2>
       </div>
-      <p class="canal-sub">Ajoutez vos articles au panier, puis envoyez la commande sur WhatsApp. Pas de paiement en ligne : une confirmation rapide avec nous, et c'est réglé.</p>
+      <p class="canal-sub">Ajoutez vos achats et vos demandes de prix au même panier. Les références sur demande ne sont pas garanties en stock.</p>
     </div>
-    <div class="grid">
-      <div class="product-card">
-        <img src="assets/smartwatch.jpg" alt="Montre connectée et écouteurs" loading="lazy">
-        <div class="product-body">
-          <h3>Montre connectée + écouteurs</h3>
-          <span class="product-price">24 $</span>
-          <button type="button" class="add-cart-btn" onclick="addToCart('Montre connectée + écouteurs', 24)">Ajouter au panier</button>
-        </div>
-      </div>
-      <div class="product-card">
-        <img src="assets/canal_kit.jpg" alt="Kit complet Canal+ Rwanda" loading="lazy">
-        <div class="product-body">
-          <h3>Kit complet Canal+ Rwanda</h3>
-          <span class="product-price">15 $</span>
-          <button type="button" class="add-cart-btn" onclick="addToCart('Kit complet Canal+ Rwanda', 15)">Ajouter au panier</button>
-        </div>
-      </div>
-      <div class="product-card">
-        <img src="assets/tirchet.jpg" alt="T-shirt personnalisé LKB" loading="lazy">
-        <div class="product-body">
-          <h3>T-shirt personnalisé</h3>
-          <span class="product-price">5 $</span>
-          <button type="button" class="add-cart-btn" onclick="addToCart('T-shirt personnalisé', 5)">Ajouter au panier</button>
-        </div>
-      </div>
-      <div class="product-card">
-        <img src="assets/impression_bache.jpg" alt="Impression sur bâche" loading="lazy">
-        <div class="product-body">
-          <h3>Impression sur bâche (par m²)</h3>
-          <span class="product-price">7 $</span>
-          <button type="button" class="add-cart-btn" onclick="addToCart('Impression sur bâche (1 m²)', 7)">Ajouter au panier</button>
-        </div>
-      </div>
-    </div>
+<style>
+section{scroll-margin-top:65px}
+.hero{padding:48px 0}.hero h1{font-size:clamp(34px,5vw,65px)}.hero-ctas{margin-bottom:20px}
+.top-cta{color:var(--navy)}.topbar a{font-weight:750}
+.links{display:flex;gap:20px;overflow:auto;color:white;font-size:14px;white-space:nowrap;padding:12px 0}
+.links a:hover{color:var(--marigold)}
+#vitrine{padding-top:38px}
+.tools,#goods,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools{margin:16px 0}.tools>*{max-width:100%;min-width:0}
+.tools input{flex:1 1 240px}
+.tools>*,.action,#pop input,#pop select{border:1px solid #b5ceca;background:white;color:var(--navy);border-radius:10px;padding:11px;font:600 14px system-ui;cursor:pointer}
+.tools input,#pop input{cursor:text;font-size:16px}
+.action:hover,.action[aria-pressed=true],.primary{background:var(--navy);color:white}
+#goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:16px;margin:18px 0}
+#goods article{min-width:0;background:white;border:1px solid #d7e5e3;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+#goods article:hover{box-shadow:0 8px 24px #062c2e14}
+#goods img,.art{width:100%;height:190px;object-fit:contain;background:#edf6f4}
+.art{height:108px;display:grid;place-items:center;background:linear-gradient(135deg,#d8eee9,#f5faf9);color:#115853}
+.art svg{width:54px;fill:none;stroke:currentColor;stroke-width:1.4}
+#goods .product-body{padding:13px}
+#goods small,#pop small{color:#16685f;font-weight:700}
+#goods strong{margin-top:auto;color:#116961}
+#goods .row{justify-content:space-between;gap:4px}
+#goods h3{font-size:16px}
+#pop{margin:auto;padding:22px;border:0;border-radius:20px;width:min(94vw,660px);max-height:90dvh;color:var(--navy);overflow:auto}
+#pop::backdrop{background:#031f20ad}
+#pop h2{font:800 24px system-ui;margin:10px 0 20px}
+#pop img{max-height:240px;object-fit:contain;width:100%}
+#pop p,#pop .row,#pop input,#pop select{margin:10px 0}
+#pop input,#pop select{width:100%}
+#pop .row{border-bottom:1px solid #cee1de;padding-bottom:10px}
+#pop table{width:100%;table-layout:fixed;font-size:14px;overflow-wrap:anywhere}
+#pop td{padding:8px 4px;vertical-align:top;border-bottom:1px solid #ccd}
+#pop a{display:block;text-align:center}
+@media(max-width:850px){#goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.topbar .wrap{flex-wrap:wrap;height:auto;padding-top:6px}.links{order:5;width:100%;font-size:13px;gap:14px}section{scroll-margin-top:100px}.hero{padding:30px 0}.hero p{font-size:15px}}
+@media(max-width:550px){#goods img{height:140px}#goods .product-body{padding:9px}#goods .action{font-size:12px;padding:9px 6px}#goods h3{font-size:14px}.tools>*{flex:auto}.float-wa{display:none}.cart-fab{bottom:12px;right:10px}.top-cta{font-size:12px;padding:9px}}
+</style>
+<div class="tools">
+<input id="query" type="search" aria-label="Recherche" placeholder="Rechercher un article ou un modèle">
+<select id="family" aria-label="Rayon"><option value="">Tous les rayons</option></select>
+<select id="order" aria-label="Trier"><option value="">Sélection LKB</option><option value="1">Prix croissant</option><option value="-1">Prix décroissant</option><option value="az">Nom A–Z</option></select>
+</div>
+<div class="row"><button class="action" id="fav">♡ Favoris</button><button class="action" id="compare">Comparer</button><button class="action" id="reset">Réinitialiser</button><small role="status" id="count"></small></div>
+<div id="goods"></div>
+<button class="action" id="more">Voir plus d’articles ↓</button>
+<noscript>Activez JavaScript pour afficher le catalogue ou contactez LKB sur WhatsApp.</noscript>
   </div>
 </section>
 
@@ -827,80 +839,133 @@
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.44.79 3.07 1.2 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.13.07.72-.17 1.4z"/></svg>
 </a>
 
-<button type="button" class="cart-fab" onclick="toggleCart()" aria-label="Voir mon panier">
-  🛒<span class="cart-badge" id="cart-count">0</span>
-</button>
-
-<div class="cart-panel" id="cart-panel">
-  <button type="button" class="cart-close" onclick="toggleCart()" aria-label="Fermer le panier">✕</button>
-  <h3>Votre panier</h3>
-  <ul id="cart-items"></ul>
-  <p id="cart-empty-msg" class="cart-empty">Votre panier est vide pour l'instant.</p>
-  <p class="cart-total">Total estimé : <span id="cart-total">0</span> $</p>
-  <button type="button" class="btn btn-primary btn-block" onclick="checkoutWhatsapp()">Commander via WhatsApp →</button>
-</div>
-
-<!-- ============================================================
-     SCRIPT 1 — PANIER (envoie la commande sur WhatsApp)
-     ============================================================ -->
+<button class="cart-fab" id="bag" aria-label="Voir mon panier">🛒<span class="cart-badge" id="amount">0</span></button>
+<dialog id="pop" aria-labelledby="heading"><button class="action" style="float:right" onclick="this.closest('dialog').close()">Fermer ×</button><h2 id="heading"></h2><div id="inside"></div></dialog>
 <script>
-  const WHATSAPP_NUMBER = '243975140465';
-  let cart = [];
-
-  function addToCart(name, price){
-    cart.push({name: name, price: price});
-    updateCartUI();
-    document.getElementById('cart-panel').classList.add('open');
-  }
-
-  function removeFromCart(index){
-    cart.splice(index, 1);
-    updateCartUI();
-  }
-
-  function updateCartUI(){
-    document.getElementById('cart-count').textContent = cart.length;
-    const list = document.getElementById('cart-items');
-    list.textContent = '';
-    let total = 0;
-    cart.forEach(function(item, i){
-      total += item.price;
-      const li = document.createElement('li');
-      const label = document.createElement('span');
-      label.textContent = item.name + ' — ' + item.price + ' $';
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.textContent = '✕';
-      del.setAttribute('aria-label', 'Retirer ' + item.name);
-      del.addEventListener('click', function(){ removeFromCart(i); });
-      li.appendChild(label);
-      li.appendChild(del);
-      list.appendChild(li);
-    });
-    document.getElementById('cart-empty-msg').style.display = cart.length === 0 ? 'block' : 'none';
-    document.getElementById('cart-total').textContent = total.toFixed(2);
-  }
-
-  function toggleCart(){
-    document.getElementById('cart-panel').classList.toggle('open');
-  }
-
-  function checkoutWhatsapp(){
-    if (cart.length === 0){
-      alert('Votre panier est vide. Ajoutez au moins un article avant de commander.');
-      return;
-    }
-    const lines = ['Bonjour, je souhaite commander :'];
-    let total = 0;
-    cart.forEach(function(item){
-      lines.push('- ' + item.name + ' (' + item.price + ' $)');
-      total += item.price;
-    });
-    lines.push('Total estimé : ' + total.toFixed(2) + ' $');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
-  }
-
-  updateCartUI();
+(()=>{
+// Identifiant unique et stable, rayon, nom, description, prix USD, photo.
+const catalogue=[
+['watch','Électronique','Montre connectée + écouteurs','Ensemble montre et écouteurs. Précisez le modèle de votre téléphone pour vérifier la compatibilité.',24,'smartwatch.jpg'],
+['kit','Canal+','Kit complet Canal+ Rwanda','Décodeur, parabole et accessoires. Demandez les conditions d’activation.',15,'canal_kit.jpg'],
+['shirt','Impression','T-shirt personnalisé','Indiquez la taille et la couleur. Envoyez votre visuel sur WhatsApp.',5,'tirchet.jpg'],
+['print','Impression','Impression sur bâche','Prix par m². Pour une surface fractionnaire, indiquez les dimensions dans votre message.',7,'impression_bache.jpg']
+];
+// Références indicatives sans engagement de disponibilité. Retirer un groupe pour le masquer.
+const devis={
+'PC et projection':['ThinkPad X1 Carbon Gen 2','ThinkPad X1 Carbon Gen 3','Dell Latitude 5320','Projecteur HY300 Pro','Projecteur HY500','Moniteur Dell P2719HC'],
+'Stockage et mémoire':['RAM DDR3 pour portable','SSD SATA 2,5 pouces','Disque dur 500 Go','Boîtier USB pour SSD M.2 SATA','Clé USB'],
+'Réseau':['Routeur ZTE MF680','Routeur MikroTik RB951-2n','NanoStation Loco M2','Switch Gigabit 8 ports TP-Link','Câble CAT6 extérieur','Connecteurs RJ45 CAT6','Support pour antenne Starlink','Alimentation Starlink'],
+'Pièces et accessoires':['Chargeur Lenovo USB-C 65 W','Chargeur Lenovo 65 W rectangulaire','Chargeur HP à embout bleu','Chargeur MacBook','Batterie de PC portable','Clavier ThinkPad X1','Clavier MacBook Pro','Dalle 13,3 pouces 30 broches','Dalle 15,6 pouces 40 broches','Hub USB-C multifonction','Répartiteur HDMI 4 sorties','Support pour portable','Cordon IEC C13','Convertisseur 12 V vers 54 V'],
+'Outillage':['Pince RJ45','Pince coaxiale HT-336','Trousse réseau','Programmateur CH341A'],
+'Électronique':['Écouteurs sans fil','Téléphone Android','iPhone','Montre intelligente']
+};
+for(const [cat,names] of Object.entries(devis))for(const name of names)catalogue.push([name,cat,name,'Demande de recherche uniquement. Indiquez votre modèle ou référence. Prix et disponibilité à vérifier auprès de LKB.']);
+const $=id=>document.getElementById(id),pop=$('pop'),body=$('inside'),grid=$('goods');
+const products=catalogue.map(([id,cat,name,desc,price,img])=>({id,cat,name,desc,price,img}));
+const price=p=>p.price?p.price+' $'+(p.id==='print'?' / m²':''):'Sur demande';
+function node(parent,tag,label,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=label??'';parent.append(e);return e
+}
+function button(parent,label,fn,pressed){
+ const b=node(parent,'button',label,'action');b.onclick=fn;
+ if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);return b
+}
+const key='lkb-store-v2';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+for(const p of products){
+ const v=saved[p.id]||{};p.qty=Number.isInteger(v.qty)&&v.qty>0?Math.min(999,v.qty):0;p.like=!!v.like
+}
+let only=false,limit=12;
+const selected=()=>products.filter(p=>p.selected);
+function sync(){
+ $('amount').textContent=products.reduce((s,p)=>s+p.qty,0);
+ $('fav').textContent='♡ Favoris ('+products.filter(p=>p.like).length+')';
+ $('fav').setAttribute('aria-pressed',only);
+ $('compare').textContent='Comparer ('+selected().length+'/3)';
+ try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(products.map(({id,qty,like})=>[id,{qty,like}]))))}catch{}
+}
+function modal(title){
+ $('heading').textContent=title;body.replaceChildren();if(!pop.open)pop.showModal();pop.scrollTop=0
+}
+function picture(parent,p){
+ if(p.img){
+ const img=node(parent,'img');img.alt=p.name;img.loading='lazy';img.src='assets/'+p.img;
+ img.onerror=()=>{img.onerror=null;img.src='https://lkb.dpdns.org/assets/'+p.img};return
+ }
+ const art=node(parent,'div','','art');
+ const path=({'Réseau':'M3 15h26v10H3z M7 15V4m18 11V4M7 20h3m3 0h3','Stockage et mémoire':'M7 3h18v26H7z M11 8h10v10H11z M11 24h3m3 0h4','Pièces et accessoires':'M10 4v8m12-8v8M7 12h18v4a9 9 0 0 1-18 0zM16 25v6','Outillage':'M5 28L18 15A8 8 0 0 1 25 4l-5 6 3 3 6-5a8 8 0 0 1-9 11L9 30z','Électronique':'M8 2h16v28H8zM13 26h6'})[p.cat]||'M4 5h24v17H4zM1 26h30M12 22v4m8-4v4';
+ art.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+path+'"/></svg>'
+}
+function add(parent,p){
+ button(parent,p.price?'Ajouter au panier':'+ Demander un prix',()=>{p.qty=Math.min(999,p.qty+1);sync();cart()}).classList.add('primary')
+}
+function detail(p){
+ modal(p.name);picture(body,p);node(body,'strong',price(p));node(body,'p',p.desc);add(body,p)
+}
+function compare(){
+ const list=selected();modal('Comparatif');
+ if(list.length<2){node(body,'p','Cochez « Comparer » sur deux ou trois fiches.');return}
+ const table=node(body,'table');
+ for(const k of ['cat','name','price','desc','remove']){
+ const tr=node(table,'tr');for(const p of list){
+ const td=node(tr,'td',k==='price'?price(p):p[k]);
+ if(k==='remove')button(td,'Retirer',()=>{p.selected=false;render();compare()})
+ }}
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+for(const c of new Set(products.map(p=>p.cat)))$('family').add(new Option(c,c));
+function render(){
+ sync();grid.replaceChildren();
+ const terms=norm($('query').value).trim().split(/\s+/),sort=$('order').value;
+ const list=products.filter(p=>(!only||p.like)&&(!$('family').value||p.cat===$('family').value)&&terms.every(w=>norm(p.name+' '+p.cat).includes(w)));
+ if(sort)list.sort((a,b)=>sort==='az'?a.name.localeCompare(b.name,'fr'):a.price&&b.price?sort*(a.price-b.price):Number(!!b.price)-Number(!!a.price));
+ $('count').textContent=list.length+' résultat(s)';$('more').hidden=list.length<=limit;
+ if(!list.length)node(grid,'p','Aucun article. Essayez un autre mot ou réinitialisez les filtres.');
+ for(const p of list.slice(0,limit)){
+ const card=node(grid,'article');picture(card,p);
+ const box=node(card,'div','','product-body'),row=node(box,'div','','row');
+ node(row,'small',p.cat);
+ button(row,p.like?'♥':'♡',()=>{p.like=!p.like;render()},p.like).setAttribute('aria-label','Favori '+p.name);
+ node(box,'h3',p.name);node(box,'strong',price(p));
+ const actions=node(box,'div','','row');button(actions,'Aperçu',()=>detail(p));
+ button(actions,p.selected?'✓ Comparer':'Comparer',()=>{
+ if(!p.selected&&selected().length>=3){compare();return}
+ p.selected=!p.selected;render()
+ },!!p.selected);add(box,p)
+ }}
+let mode='Retrait à Goma',note='';
+function cart(){
+ modal('Mon panier');const list=products.filter(p=>p.qty);
+ if(!list.length){node(body,'p','Votre panier est vide.');button(body,'Voir la boutique',()=>{pop.close();location.hash='vitrine'});return}
+ let total=0;const lines=[];
+ for(const p of list){
+ const sum=p.qty*(p.price||0);total+=sum;
+ const line=p.qty+' × '+p.name+(p.id==='print'?' (m²)':'')+' — '+(sum?sum+' $':'devis demandé');
+ lines.push(line);node(body,'strong',line);
+ const row=node(body,'div','','row');
+ for(const [label,q] of [['−',p.qty-1],['+',p.qty+1],['Retirer',0]])
+ button(row,label,()=>{p.qty=q;sync();cart()}).disabled=q>999
+ }
+ node(body,'p','Sous-total hors devis et livraison — '+total+' USD');
+ node(body,'small','LKB confirmera les prix, la disponibilité et les frais éventuels avant paiement.');
+ const select=node(body,'select');select.setAttribute('aria-label','Remise');
+ for(const m of ['Retrait à Goma','Livraison à convenir'])select.add(new Option(m,m));select.value=mode;
+ const input=node(body,'input');input.placeholder='Quartier, modèle, taille ou dimensions';input.setAttribute('aria-label','Précisions');input.maxLength=250;input.value=note;
+ const link=node(body,'a','Continuer sur WhatsApp →','action primary');link.target='_blank';link.rel='noopener';
+ function update(){
+ mode=select.value;note=input.value;
+ link.href='https://wa.me/243975140465?text='+encodeURIComponent(['Bonjour LKB, merci de confirmer ma demande.',...lines,'Sous-total hors devis et livraison : '+total+' USD',mode,note].join('\n'))
+ }
+ input.oninput=select.onchange=update;update()
+}
+$('bag').onclick=$('headerBag').onclick=cart;
+$('compare').onclick=compare;
+$('fav').onclick=()=>{only=!only;limit=12;render()};
+$('reset').onclick=()=>{only=false;limit=12;for(const id of ['query','family','order'])$(id).value='';render()};
+for(const id of ['query','family','order'])$(id).oninput=()=>{limit=12;render()};
+$('more').onclick=()=>{limit+=12;render()};render()
+})();
 </script>
 
 <!-- ============================================================

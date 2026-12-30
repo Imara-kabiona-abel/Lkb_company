@@ -64,15 +64,16 @@ function openDesk(rows){
 }
 if(!c||!Array.isArray(window.LKB_ITEMS))say('Fichier config.js ou catalogue.js manquant.');
 else if(live){$('login').hidden=false;say('Connectez-vous avec le compte LKB. Seul le compte autorisé peut publier.')}
-else if(c.url||c.key)say('Configuration Supabase incomplète. Vérifiez config.js.');
-else{openDesk(window.LKB_ITEMS);say('Mode local public · Les modifications restent dans cet onglet. Exportez catalogue.js puis remplacez ce fichier dans votre dépôt GitHub pour publier.')}
+else say('Administration verrouillée. Configuration Supabase requise.');
 $('login').onsubmit=async e=>{
- e.preventDefault();say('Connexion…');token='';
+ e.preventDefault();if(!live)return;say('Connexion…');token='';
  try{
  const data=await api('/auth/v1/token?grant_type=password','POST',{email:$('mail').value.trim(),password:$('pass').value});
+ if(!data.access_token)throw Error();
  token=data.access_token;
  if(await api('/rest/v1/rpc/lkb_is_admin','POST',{})!==true)throw Error('Accès refusé');
  const [row]=await api('/rest/v1/lkb_store?id=eq.1&select=items,revision');
+ setTimeout(()=>{token='';$('desk').hidden=true;location.replace(location.pathname)},Math.min(3600,Number(data.expires_in)||3600)*1000);
  revision=row.revision;openDesk(row.items??window.LKB_ITEMS);say('Catalogue chargé. Enregistrez vos changements puis cliquez sur Publier en ligne.')
  }catch{token='';say('Connexion impossible. Vérifiez le compte, la configuration et la connexion Internet.')}
  finally{$('pass').value=''}
@@ -102,4 +103,4 @@ $('publish').onclick=async()=>{
 };
 $('logout').onclick=async()=>{if(changed&&!confirm('Abandonner les modifications non publiées ?'))return;changed=false;$('desk').hidden=true;try{await api('/auth/v1/logout?scope=local','POST')}catch{}token='';location.reload()};
 addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=''}});
-</script></body></html>
+</script><script>addEventListener('pageshow',e=>{if(e.persisted)location.reload()})</script></body></html>

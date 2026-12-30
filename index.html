@@ -419,6 +419,19 @@
   @media(min-width:960px){.flow-card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-17px;width:14px;height:14px;border-top:3px solid var(--teal);border-right:3px solid var(--teal);transform:translateY(-50%) rotate(45deg);opacity:.7}}
   .flow-cta{text-align:center;margin-top:34px}
 </style>
+<style>
+#partenaires{background:#eef6f5;color:#062c2e;padding:60px 0}
+#partenaires h2{font-size:clamp(26px,4vw,42px);line-height:1.15;margin:10px 0}
+#partenaires p{line-height:1.65;margin:12px 0 22px}
+#partenaires .partnerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+#partenaires article{padding:clamp(18px,3vw,32px);border-radius:18px;background:white;border-top:5px solid #17806a;display:flex;flex-direction:column;scroll-margin-top:120px}
+#partenaires #anglais{border-color:#f2a93b}
+#partenaires small{font-weight:800;letter-spacing:.08em;color:#176559}
+#partenaires h3{font-size:24px;line-height:1.2;margin-top:16px}
+#partenaires a{margin-top:auto;background:#07554a;color:white;padding:14px;border-radius:10px;text-align:center;font-weight:700}
+#partenaires a:hover{background:#062c2e}
+#partenaires .partnerGrid+p{font-size:14px;margin:22px 0 0}
+</style>
 </head>
 <body>
 
@@ -436,7 +449,7 @@
     <a href="#" class="brand-logo" aria-label="LKB Company — accueil">
       <img src="assets/logo.jpg" alt="LKB Company">
     </a>
-    <nav class="links"><a href="#vitrine">Boutique</a><a href="#canal-plus">Canal+</a><a href="#impression">Impression</a><a href="#formation">Formation</a><a href="#marche">Marché</a></nav><button class="action" id="headerBag">Panier</button><a class="top-cta" href="https://wa.me/243975140465" target="_blank" rel="noopener">
+    <nav class="links"><a href="#vitrine">Boutique</a><a href="#canal-plus">Canal+</a><a href="#impression">Impression</a><a href="#partenaires">Nutrition &amp; anglais</a><a href="#formation">Formation</a><a href="#marche">Marché</a></nav><button class="action" id="headerBag">Panier</button><a class="top-cta" href="https://wa.me/243975140465" target="_blank" rel="noopener">
       WhatsApp direct
     </a>
   </div>
@@ -678,6 +691,28 @@ section{scroll-margin-top:65px}
 </section>
 
 <!-- CANAL 05 — FORMATION & SITES WEB -->
+<section id="partenaires" aria-labelledby="partnerHeading">
+ <div class="wrap">
+  <div class="canal-tag">SERVICES PARTENAIRES</div>
+  <h2 id="partnerHeading">Nutrition et cours d’anglais</h2>
+  <p>Choisissez votre service pour échanger directement avec notre partenaire sur WhatsApp.</p>
+  <div class="partnerGrid">
+   <article id="nutrition">
+    <small>FLO NUTRITION &amp; BIEN-ÊTRE</small>
+    <h3>Coaching nutritionnel</h3>
+    <p>Vous souhaitez revoir vos habitudes alimentaires ? Échangez avec la coach sur vos objectifs et découvrez ses formules d’accompagnement personnalisé.</p>
+    <a href="https://wa.me/243993376857?text=Bonjour%2C%20je%20vous%20contacte%20via%20LKB%20Company%20pour%20un%20accompagnement%20nutritionnel.%20Quels%20sont%20vos%20tarifs%20et%20vos%20prochains%20cr%C3%A9neaux%20pour%20un%20premier%20rendez-vous%20%3F" target="_blank" rel="noopener noreferrer">Demander un rendez-vous nutrition ↗</a>
+   </article>
+   <article id="anglais">
+    <small>FORMATION EN LANGUES</small>
+    <h3>Cours d’anglais</h3>
+    <p>Préparer un entretien, mieux comprendre vos interlocuteurs ou gagner en aisance à l’oral ? Présentez votre niveau et vos objectifs à la formatrice.</p>
+    <a href="https://wa.me/243993376857?text=Bonjour%2C%20je%20vous%20contacte%20via%20LKB%20Company%20pour%20les%20cours%20d%E2%80%99anglais.%20Quels%20sont%20les%20niveaux%20propos%C3%A9s%2C%20les%20horaires%2C%20les%20modalit%C3%A9s%20et%20les%20tarifs%20%3F" target="_blank" rel="noopener noreferrer">Contacter la formatrice d’anglais ↗</a>
+   </article>
+  </div>
+  <p>WhatsApp direct · +243 993 376 857<br>La prestataire confirme elle-même les tarifs, les horaires et les rendez-vous.</p>
+ </div>
+</section>
 <section class="canal" id="formation">
   <div class="wrap">
     <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>

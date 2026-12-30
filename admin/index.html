@@ -1,0 +1,105 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Gestion du catalogue | LKB Company</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f7;color:#0a3441;font:16px/1.45 system-ui}
+header{background:#083745;color:white}header div,main{max-width:1050px;margin:auto;padding:21px}
+header div,.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header b{font-size:19px}header a{color:#94f1fa}h1{letter-spacing:-1px;font-size:clamp(25px,4vw,36px)}
+section,form{padding:21px;border:1px solid #d1e3e5;background:white;border-radius:15px}
+h2{font-size:20px;margin-top:0}button,input,textarea{font:inherit;border-radius:9px;padding:10px;border:1px solid #bdd2d7;max-width:100%}
+button{background:#075d69;color:white;cursor:pointer;border:0;font-weight:600}button:hover{background:#093843}
+input,textarea{display:block;width:100%;margin-top:4px;color:#123943}label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}label input,label textarea{font-size:16px;font-weight:400}
+[hidden]{display:none!important}#columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+#list{max-height:65vh;overflow:auto;margin-top:14px}#list button{display:block;width:100%;text-align:left;background:white;border-bottom:1px solid #dce8eb;border-radius:0;color:#103a45;font-weight:500;overflow-wrap:anywhere}
+#list button:hover,#list button.current{background:#dbf6fa}#list small{display:block;color:#316671}
+#remove{background:#91392c}#info{padding:14px;background:#d9f1f3;border-radius:12px;position:sticky;top:3px;z-index:1}
+#login{max-width:470px;margin:auto}#publish{background:#075d40}button:disabled{opacity:.55;cursor:default}
+@media(max-width:720px){#columns{grid-template-columns:1fr}#list{max-height:220px}main{padding:12px}}
+</style></head><body><header><div><b>LKB Company · Administration</b><a href="../index.html">Retour à la boutique ↗</a></div></header>
+<main><h1>Gestion du catalogue</h1><p id="info" role="status">Ouverture du catalogue…</p>
+<form id="login" hidden><h2>Connexion</h2><label>Adresse e-mail<input id="mail" type="email" autocomplete="username" required></label><label>Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label><button>Se connecter</button></form>
+<div id="desk" hidden><div class="line"><strong id="stats"></strong><button id="export">Exporter catalogue.js</button><button id="publish" hidden>Publier en ligne</button><button id="logout" hidden>Déconnexion</button></div>
+<div id="columns"><section><div class="line"><h2>Articles</h2><button id="add">+ Nouveau</button></div>
+<input type="search" placeholder="Rechercher un article ou un rayon" aria-label="Rechercher" id="filter"><div id="list"></div></section>
+<form id="edit"><h2 id="title">Nouvel article</h2>
+<label>Nom<input id="product" required maxlength="100" pattern=".*\S.*"></label>
+<label>Rayon<input id="cat" list="cats" maxlength="65" required pattern=".*\S.*"></label><datalist id="cats"></datalist>
+<label>Prix en USD · laisser vide pour un devis<input id="price" type="number" min="0.01" max="999999" step="0.01"></label>
+<label>Description<textarea id="desc" rows="3" maxlength="500"></textarea></label>
+<label>Photo dans le dossier assets (facultatif)<input id="image" placeholder="produit.webp" pattern="[A-Za-z0-9_.\-]+\.(jpg|jpeg|png|webp|avif)" title="Nom simple en minuscules ou majuscules, extension en minuscules, sans espace"></label>
+<div class="line"><button>Enregistrer le brouillon</button><button type="button" id="remove">Retirer</button></div>
+</form></div><p>Seules les informations publiques des produits figurent dans le catalogue. Les commandes et les réservations arrivent sur WhatsApp.</p></div>
+</main>
+<script src="../config.js"></script><script src="../catalogue.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),say=t=>$('info').textContent=t,c=window.LKB_CONFIG;
+let items=[],current=null,token='',revision=0,changed=false;
+const live=c&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(c.url)&&c.key.startsWith('sb_publishable_');
+async function api(path,method='GET',body){
+ const r=await fetch(c.url+path,{method,cache:'no-store',headers:{apikey:c.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'?{Prefer:'return=representation'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw Error('HTTP '+r.status);return r.status===204?null:r.json()
+}
+function display(){
+ $('list').replaceChildren();$('cats').replaceChildren();
+ const q=$('filter').value.trim().toLowerCase(),cats=new Set();
+ for(const [id,cat,name,desc,price] of items){
+ cats.add(cat);if(!(cat+' '+name).toLowerCase().includes(q))continue;
+ const b=document.createElement('button');b.textContent=name;b.className=current===id?'current':'';
+ const sub=document.createElement('small');sub.textContent=cat+' · '+(price?price+' USD':'Devis');b.append(sub);
+ b.onclick=()=>select(id);$('list').append(b)
+ }
+ for(const cat of cats)$('cats').append(new Option(cat,cat));
+ $('stats').textContent=items.length+' articles · '+items.filter(r=>!r[4]).length+' sur devis';
+ $('publish').disabled=!changed
+}
+function select(id){
+ current=id;const r=items.find(v=>v[0]===id)||[];
+ $('title').textContent=id?'Modifier un article':'Nouvel article';
+ for(const [key,i] of Object.entries({cat:1,product:2,desc:3,price:4,image:5}))$(key).value=r[i]??'';
+ $('remove').hidden=!id;display()
+}
+function openDesk(rows){
+ items=rows.map(r=>r.slice());$('login').hidden=true;$('desk').hidden=false;$('publish').hidden=$('logout').hidden=!live;select(items[0]?.[0]||null)
+}
+if(!c||!Array.isArray(window.LKB_ITEMS))say('Fichier config.js ou catalogue.js manquant.');
+else if(live){$('login').hidden=false;say('Connectez-vous avec le compte LKB. Seul le compte autorisé peut publier.')}
+else if(c.url||c.key)say('Configuration Supabase incomplète. Vérifiez config.js.');
+else{openDesk(window.LKB_ITEMS);say('Mode local public · Les modifications restent dans cet onglet. Exportez catalogue.js puis remplacez ce fichier dans votre dépôt GitHub pour publier.')}
+$('login').onsubmit=async e=>{
+ e.preventDefault();say('Connexion…');token='';
+ try{
+ const data=await api('/auth/v1/token?grant_type=password','POST',{email:$('mail').value.trim(),password:$('pass').value});
+ token=data.access_token;
+ if(await api('/rest/v1/rpc/lkb_is_admin','POST',{})!==true)throw Error('Accès refusé');
+ const [row]=await api('/rest/v1/lkb_store?id=eq.1&select=items,revision');
+ revision=row.revision;openDesk(row.items??window.LKB_ITEMS);say('Catalogue chargé. Enregistrez vos changements puis cliquez sur Publier en ligne.')
+ }catch{token='';say('Connexion impossible. Vérifiez le compte, la configuration et la connexion Internet.')}
+ finally{$('pass').value=''}
+};
+$('filter').oninput=display;$('add').onclick=()=>{select(null);$('product').focus()};
+function dirty(){changed=true;say(live?'Brouillon enregistré. Publiez pour appliquer les changements.':'Brouillon local. Exportez le fichier puis déposez-le sur GitHub.')}
+$('edit').onsubmit=e=>{
+ e.preventDefault();const id=current||crypto.randomUUID();
+ const row=[id,$('cat').value.trim(),$('product').value.trim(),$('desc').value.trim(),Number($('price').value)||null,$('image').value.trim()||null];
+ if(current)items[items.findIndex(r=>r[0]===id)]=row;else items.unshift(row);
+ $('filter').value='';dirty();select(id)
+};
+$('remove').onclick=()=>{if(current&&confirm('Retirer cet article du brouillon ?')){items=items.filter(r=>r[0]!==current);dirty();select(null)}};
+$('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.LKB_ITEMS='+JSON.stringify(items,null,1)+';\n'],{type:'text/javascript'}));a.download='catalogue.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ if(!live){changed=false;say('Remplacez catalogue.js dans votre dépôt GitHub par la copie téléchargée.')}
+};
+$('publish').onclick=async()=>{
+ if(!live||!token||!changed||!confirm('Publier ce catalogue pour tous les visiteurs ?'))return;
+ $('desk').inert=true;say('Publication…');
+ try{
+ const rows=await api('/rest/v1/lkb_store?id=eq.1&revision=eq.'+revision,'PATCH',{items,revision:revision+1});
+ if(rows.length!==1)throw Error();
+ revision++;changed=false;display();say('Catalogue publié. Rechargez la boutique pour voir les changements.')
+ }catch{say('Publication non confirmée. Exportez votre brouillon, reconnectez-vous et vérifiez les droits et la version en ligne.')}
+ finally{$('desk').inert=false}
+};
+$('logout').onclick=async()=>{if(changed&&!confirm('Abandonner les modifications non publiées ?'))return;changed=false;$('desk').hidden=true;try{await api('/auth/v1/logout?scope=local','POST')}catch{}token='';location.reload()};
+addEventListener('beforeunload',e=>{if(changed){e.preventDefault();e.returnValue=''}});
+</script></body></html>

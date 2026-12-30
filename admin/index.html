@@ -16,7 +16,7 @@ input,textarea{display:block;width:100%;margin-top:4px;color:#123943}label{displ
 #login{max-width:470px;margin:auto}#publish{background:#075d40}button:disabled{opacity:.55;cursor:default}
 @media(max-width:720px){#columns{grid-template-columns:1fr}#list{max-height:220px}main{padding:12px}}
 </style></head><body><header><div><b>LKB Company · Administration</b><a href="../index.html">Retour à la boutique ↗</a></div></header>
-<main><h1>Gestion du catalogue</h1><p id="info" role="status">Ouverture du catalogue…</p>
+<main><h1>Gestion du catalogue</h1><small>Administration LKB · v2</small><p id="info" role="status">Ouverture du catalogue…</p>
 <form id="login" hidden><h2>Connexion</h2><label>Adresse e-mail<input id="mail" type="email" autocomplete="username" required></label><label>Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label><button>Se connecter</button></form>
 <div id="desk" hidden><div class="line"><strong id="stats"></strong><button id="export">Exporter catalogue.js</button><button id="publish" hidden>Publier en ligne</button><button id="logout" hidden>Déconnexion</button></div>
 <div id="columns"><section><div class="line"><h2>Articles</h2><button id="add">+ Nouveau</button></div>
@@ -30,10 +30,10 @@ input,textarea{display:block;width:100%;margin-top:4px;color:#123943}label{displ
 <div class="line"><button>Enregistrer le brouillon</button><button type="button" id="remove">Retirer</button></div>
 </form></div><p>Seules les informations publiques des produits figurent dans le catalogue. Les commandes et les réservations arrivent sur WhatsApp.</p></div>
 </main>
-<script src="../config.js"></script><script src="../catalogue.js"></script>
+<script src="../config.js?v=lkb-20261230-2"></script><script src="../catalogue.js?v=lkb-20261230-2"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),say=t=>$('info').textContent=t,c=window.LKB_CONFIG;
+const $=id=>document.getElementById(id),say=t=>$('info').textContent=t,c=window.LKB_CONFIG&&{url:String(window.LKB_CONFIG.url||'').trim().replace(/\/+$/,''),key:String(window.LKB_CONFIG.key||'').trim()};
 let items=[],current=null,token='',revision=0,changed=false;
 const live=c&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(c.url)&&c.key.startsWith('sb_publishable_');
 async function api(path,method='GET',body){
@@ -62,9 +62,11 @@ function select(id){
 function openDesk(rows){
  items=rows.map(r=>r.slice());$('login').hidden=true;$('desk').hidden=false;$('publish').hidden=$('logout').hidden=!live;select(items[0]?.[0]||null)
 }
-if(!c||!Array.isArray(window.LKB_ITEMS))say('Fichier config.js ou catalogue.js manquant.');
+if(!c)say('Configuration absente ou erreur de syntaxe dans config.js.');
+else if(!Array.isArray(window.LKB_ITEMS))say('catalogue.js absent ou invalide.');
+else if(!c.url||!c.key)say('L’URL ou la clé publique est vide dans la configuration reçue.');
 else if(live){$('login').hidden=false;say('Connectez-vous avec le compte LKB. Seul le compte autorisé peut publier.')}
-else say('Administration verrouillée. Configuration Supabase requise.');
+else say('Vérifiez le format de l’URL Supabase et le préfixe sb_publishable_ de la clé.');
 $('login').onsubmit=async e=>{
  e.preventDefault();if(!live)return;say('Connexion…');token='';
  try{
